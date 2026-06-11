@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Brief — Position du jour</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b22; --panel2:#1c232c; --border:#2a313c;
+    --txt:#e6edf3; --muted:#8b949e; --red:#f85149; --green:#3fb950;
+    --gold:#d4a72c; --blue:#58a6ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;padding:24px;max-width:1000px;margin:0 auto}
+  h1{font-size:24px;font-weight:700;letter-spacing:-.3px}
+  h2{font-size:16px;font-weight:600;margin-bottom:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
+  .trade{border:2px solid var(--red);box-shadow:0 0 0 1px var(--red) inset, 0 8px 30px rgba(248,81,73,.12)}
+  .trade .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 12px;border-radius:6px;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .cell{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+  .cell .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .cell .val{font-size:28px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .val.red{color:var(--red)} .val.green{color:var(--green)} .val.gold{color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  td.neg{color:var(--red);font-weight:600} td.pos{color:var(--green);font-weight:600} td.neu{color:var(--gold)}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px}
+  .pill.sel{background:rgba(63,185,80,.15);color:var(--green);border:1px solid var(--green)}
+  .pill.no{background:rgba(139,148,158,.12);color:var(--muted);border:1px solid var(--border)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .lv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+  .lv span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+  ol{margin-left:18px} ol li{margin:6px 0;font-size:14px}
+  .why{background:var(--panel2);border-left:3px solid var(--red);padding:12px 14px;border-radius:6px;margin-top:14px;font-size:14px}
+  footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:16px;margin-top:8px}
+  footer b{color:var(--gold)}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+  <header style="margin-bottom:22px">
+    <h1>📊 Crypto Brief — Position du jour</h1>
+    <div class="sub">Jeudi 11 juin 2026 · généré à 12:20 (Paris) · compte 198 € · Admirals MT5</div>
+  </header>
+
+  <!-- POSITION DU JOUR -->
+  <section class="panel trade">
+    <span class="tag">🔴 POSITION DU JOUR — SHORT BTCUSD</span>
+    <div class="grid">
+      <div class="cell"><div class="lbl">Entrée (Sell Limit)</div><div class="val">62 800</div></div>
+      <div class="cell"><div class="lbl">Stop Loss</div><div class="val red">63 020</div></div>
+      <div class="cell"><div class="lbl">Take Profit</div><div class="val green">62 360</div></div>
+    </div>
+    <table>
+      <tr><th>Volume</th><th>Risque au SL</th><th>Gain au TP</th><th>Ratio R/R</th></tr>
+      <tr>
+        <td><b>0,01 lot</b></td>
+        <td class="neg">≈ −1,91 € (−0,96%)</td>
+        <td class="pos">≈ +3,81 € (+1,92%)</td>
+        <td class="neu"><b>2 : 1</b></td>
+      </tr>
+    </table>
+    <div class="why">
+      <b>Pourquoi BTC short :</b> macro 100% baissière (CPI chaud, hausse de taux Fed probable le 17/06, dollar fort, risk-off Trump-Iran). Le prix a buté sous 62 800 et s'est fait rejeter → on vend la mèche du rebond pour viser le retour vers 62 360. Setup retenu vs ETH car : BTC = rejet net de résistance (propre), tandis qu'ETH est en survente extrême (rebond probable) et son notionnel à 0,01 lot est trop petit pour atteindre la cible +2%.
+    </div>
+  </section>
+
+  <!-- ORDRE MT5 -->
+  <section class="panel">
+    <h2>Passer l'ordre sur MT5</h2>
+    <ol>
+      <li>Clique <b>Nouvel ordre</b></li>
+      <li>Symbole : <b>BTCUSD</b></li>
+      <li>Type : <b>Ordre en attente → Sell Limit</b></li>
+      <li>Volume : <b>0.01</b> ← vérifie 3 fois</li>
+      <li>Prix : <b>62800</b> · Stop Loss : <b>63020</b> · Take Profit : <b>62360</b></li>
+      <li>Expiration : <b>GTC</b> (sans expiration, sinon l'ordre disparaît)</li>
+      <li><b>Placer</b></li>
+    </ol>
+  </section>
+
+  <!-- MACRO -->
+  <section class="panel">
+    <h2>Contexte macro du jour</h2>
+    <table>
+      <tr><th>Facteur</th><th>État</th><th>Impact crypto</th></tr>
+      <tr><td>CPI US (inflation)</td><td>~+4,2% YoY — chaud (énergie, Iran)</td><td class="neg">🔴 Négatif</td></tr>
+      <tr><td>FOMC 17 juin</td><td>~70% d'odds d'une hausse de taux</td><td class="neg">🔴 Négatif</td></tr>
+      <tr><td>Fed (Chair Warsh)</td><td>Ligne dure, réduction de bilan</td><td class="neg">🔴 Négatif</td></tr>
+      <tr><td>Dollar (DXY / EURUSD)</td><td>USD fort, EUR à 1,154 (plus bas 2 mois)</td><td class="neg">🔴 Négatif</td></tr>
+      <tr><td>Trump / Iran</td><td>Frappes, prix de l'énergie en hausse</td><td class="neg">🔴 Risk-off</td></tr>
+      <tr><td>Réserve Stratégique BTC (loi ARMA)</td><td>Lock-up souverain 20 ans voté</td><td class="pos">🟢 Positif (LT)</td></tr>
+    </table>
+    <div class="sub" style="margin-top:12px">⏰ À surveiller : prochain CPI ~12 juin, FOMC 17 juin. Évite de tenir une position à contre-courant juste avant ces publications.</div>
+  </section>
+
+  <!-- BTC vs ETH -->
+  <section class="two">
+    <div class="panel">
+      <h2>BTCUSD <span class="pill sel">RETENU</span></h2>
+      <div class="lv"><span>Prix actuel</span><span>≈ 62 700 $</span></div>
+      <div class="lv"><span>Biais du jour</span><span style="color:var(--red)">Baissier (range haut)</span></div>
+      <div class="lv"><span>Résistance</span><span>62 800 / 63 100</span></div>
+      <div class="lv"><span>Support</span><span>61 100 / 60 000</span></div>
+      <div class="lv"><span>Setup</span><span style="color:var(--red)">SHORT 62 800</span></div>
+      <div class="lv"><span>SL / TP</span><span>63 020 / 62 360</span></div>
+      <div class="lv"><span>Risque / Gain (0,01 lot)</span><span>−1,91 € / +3,81 €</span></div>
+      <p class="sub" style="margin-top:10px">Notionnel ~627 $ : adapté au compte, atteint la cible +2% à 0,01 lot.</p>
+    </div>
+    <div class="panel">
+      <h2>ETHUSD <span class="pill no">non retenu</span></h2>
+      <div class="lv"><span>Prix actuel</span><span>≈ 1 642 $</span></div>
+      <div class="lv"><span>Biais du jour</span><span style="color:var(--gold)">Baissier mais survendu (RSI ~25)</span></div>
+      <div class="lv"><span>Résistance</span><span>1 666 / 1 674 / 1 700</span></div>
+      <div class="lv"><span>Support</span><span>1 620 / 1 530-1 550</span></div>
+      <div class="lv"><span>Setup possible</span><span style="color:var(--red)">SHORT 1 674</span></div>
+      <div class="lv"><span>SL / TP</span><span>1 704 / 1 614</span></div>
+      <div class="lv"><span>Risque / Gain (0,01 lot)</span><span>−0,26 € / +0,52 €</span></div>
+      <p class="sub" style="margin-top:10px">Écarté : survente extrême (risque de rebond) + notionnel ~16 $ à 0,01 lot → gains négligeables, n'atteint pas +2% (faudrait ~0,2 lot).</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>Money management :</b> 0,01 lot est le volume max raisonnable sur ce compte de 198 €. Vérifie le <b>volume 3×</b> avant de cliquer « Placer ». Un ordre en attente non déclenché ne coûte <b>rien</b> — ne cours jamais après un prix manqué. Risque max par trade : <b>−1% (~2 €)</b>.
+    <div style="margin-top:8px">Conversion USD→EUR au taux EURUSD 1,1540. Dashboard généré pour information ; tu valides chaque ordre.</div>
+  </footer>
+
+</body>
+</html>
